@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email authentication gateway</title>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;background:#eef1f4;color:#17212b;max-width:60rem;margin:auto;padding:1rem}
+  .wrap{overflow-x:auto;background:#fff}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:.6rem;border-bottom:1px solid #d5dce3}
+  .pass,.accept{color:#12703c;font-weight:600}
+  .fail,.reject,.permerror{color:#b3261e;font-weight:600}
+  .softfail,.quarantine,.none{color:#8a5a00}
+</style>
+<h1>Email authentication gateway</h1>
+<p>Har mail ka SPF, DKIM aur DMARC result. Naye results ke liye page refresh karo.</p>
+<div class="wrap"><table>
+  <tr><th>Time</th><th>Subject</th><th>From</th><th>IP</th><th>SPF</th><th>DKIM</th><th>DMARC</th><th>Action</th></tr>
+  {% for r in rows %}
+  <tr><td>{{ r.time }}</td><td>{{ r.subject }}</td><td>{{ r['from'] }}</td><td>{{ r.ip }}</td>
+    {% for k in ['spf','dkim','dmarc','action'] %}<td class="{{ r[k] }}">{{ r[k] }}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="8">Abhi koi mail nahi. Pehle <code>python demo.py</code> chalao.</td></tr>{% endfor %}
+</table></div>
